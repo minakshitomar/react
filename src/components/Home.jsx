@@ -1,9 +1,14 @@
-import React from 'react'
+import React from "react";
+import { Link } from "react-router-dom";
 
-const Home=()=> {
+function Home() {
   return (
-    <div>Home</div>
-  )
+    <div className="d-flex justify-content-around mt-5">
+      <Link to="/playing">Playing</Link>
+      <Link to="/singing">Singing</Link>
+      <Link to="/watching-movie">Watching Movie</Link>
+    </div>
+  );
 }
 
-export default Home
+export default Home;

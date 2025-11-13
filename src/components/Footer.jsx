@@ -1,11 +1,11 @@
-import React from 'react'
+import React from "react";
 
-const Footer = () => {
+function Footer() {
   return (
-    <div className="btn bth-warning">
-      <i>@copyright KIET MCA</i>
-    </div>
-  )
+    <footer className="bg-light text-center py-3 border">
+      <p>copyright </p>
+    </footer>
+  );
 }
 
-export default Footer
+export default Footer;

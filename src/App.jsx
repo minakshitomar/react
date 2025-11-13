@@ -1,39 +1,31 @@
-import { Route, Routes } from "react-router-dom";
-import Home from "./components/Home";
-import Counter from "./components/Counter";
-import Table from "./components/Table";
-import FormHandling from "./components/FormHandling"
-import Header from "./components/Header"
-import Footer from "./components/Footer"
-import Error from "./components/Error";
-import Lang from "./components/Lang";
-import JavaCom from "./components/JavaCom";
-import PythonCom from "./components/PythonCom";
-import QueryInfo from "./components/QueryInfo";
-import { useEffectInfo } from "./components/UseEffectInfo";
-import UseReducer from "./components/UseReducer";
-const App = () => {
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import navbar from "./components/navbar.jsx";
+import Footer from "./components/Footer.jsx";
+import Home from "./components/Home.jsx";
+import Playing from "./pages/playing.jsx";
+import Singing from "./pages/Singing.jsx";
+import WatchingMovie from "./pages/watchingMovie.jsx";
+import About from "./pages/About.jsx";
+import Contact from "./pages/Contact.jsx";
+
+function App() {
   return (
-    <div className="container">
-      <Header/>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/counter" element={<Counter count={3} />} />
-        <Route path="/table" element={<Table num={4} />} />
-        <Route path="/table/:value" element={<Table />} />
-        <Route path="/form" element={<FormHandling />} />
-        <Route path="/lang" element={<Lang />}>
-          <Route index element={<JavaCom />}/>
-          <Route path="java" element={<JavaCom />}/>
-          <Route path="python" element={<PythonCom />}/>
-        </Route>
-          <Route path="/form" element={<QueryInfo />} />
-          
-        <Route path="*" element={<Error/>} />
-      </Routes>
-      <Footer/>
-    </div>
+    <Router>w
+      <NavbarComp />
+      <div className="container mt-4 mb-5">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/playing" element={<Playing />} />
+          <Route path="/singing" element={<Singing />} />
+          <Route path="/watching-movie" element={<WatchingMovie />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+      </div>
+      <Footer />
+    </Router>
   );
-};
+}
 
 export default App;
